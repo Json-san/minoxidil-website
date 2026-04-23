@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Setup Scene
     const container = document.getElementById('canvas-container');
     const canvas = document.getElementById('product-canvas');
-    
+
     if (!container || !canvas) return;
 
     const scene = new THREE.Scene();
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mainLight.position.set(5, 5, 5);
     scene.add(mainLight);
 
-    const rimLight = new THREE.PointLight(0xff3e3e, 5); 
+    const rimLight = new THREE.PointLight(0xff3e3e, 5);
     rimLight.position.set(-5, -2, -2);
     scene.add(rimLight);
 
@@ -94,9 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         tl.to(product.position, { y: 0, duration: 2 }, 0)
-          .to(product.rotation, { y: Math.PI * 4, duration: 4 }, 0)
-          .to(product.scale, { x: 1.5, y: 1.5, z: 1.5, duration: 1 }, 1)
-          .to(product.position, { y: 5, duration: 2 }, 4);
+            .to(product.rotation, { y: Math.PI * 4, duration: 4 }, 0)
+            .to(product.scale, { x: 1.5, y: 1.5, z: 1.5, duration: 1 }, 1)
+            .to(product.position, { y: 5, duration: 2 }, 4);
 
         const stages = [
             { id: "#stage-1 .feature-label", time: 1 },
@@ -112,13 +112,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 onStart: () => document.querySelector(stage.id).classList.add('active'),
                 onReverseComplete: () => document.querySelector(stage.id).classList.remove('active')
             }, stage.time)
-            .to(stage.id, {
-                opacity: 0,
-                y: -20,
-                duration: 0.5,
-                onComplete: () => document.querySelector(stage.id).classList.remove('active'),
-                onReverseComplete: () => document.querySelector(stage.id).classList.add('active')
-            }, stage.time + 0.8);
+                .to(stage.id, {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.5,
+                    onComplete: () => document.querySelector(stage.id).classList.remove('active'),
+                    onReverseComplete: () => document.querySelector(stage.id).classList.add('active')
+                }, stage.time + 0.8);
         });
     }
 
